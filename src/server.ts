@@ -1,13 +1,15 @@
 import ENV from './config/serverConfig.js'
 import app from './app.js'
+import logger from './config/logger.js'
 
 const startServer = async () => {
   try {
     app.listen(ENV.PORT, () => {
-      console.log(`Server is running on port ${ENV.PORT}`)
+      logger.warn(`Server is starting on port ${ENV.PORT}...`)
+      logger.info(`Server is running on port ${ENV.PORT} `)
     })
   } catch (error) {
-    console.error('Error starting server:', error)
+    logger.error('Error starting the server:', error)
     process.exit(1)
   }
 }
