@@ -5,7 +5,6 @@ import logger from './config/logger.js'
 const startServer = async () => {
   try {
     app.listen(ENV.PORT, () => {
-      logger.warn(`Server is starting on port ${ENV.PORT}...`)
       logger.info(`Server is running on port ${ENV.PORT} `)
     })
   } catch (error) {
