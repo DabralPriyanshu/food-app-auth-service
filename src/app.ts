@@ -5,12 +5,14 @@ import express, {
 } from 'express'
 import type { HttpError } from 'http-errors'
 import logger from './config/logger.js'
+import authRouter from './routes/auth.js'
 
 const app = express()
 app.use(express.json())
 app.get('/', (req, res) => {
   res.json({ message: 'Welcome to the Auth Service' })
 })
+app.use('/auth', authRouter)
 
 //global error handler
 
